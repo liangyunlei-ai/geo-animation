@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中地理交互动画 · 教学演示平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0e17;
+            color: #e0e0e0;
+            font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+            min-height: 100vh;
+            user-select: none;
+        }
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .container {
+            position: relative; z-index: 1;
+            max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px;
+        }
+        header {
+            text-align: center; padding: 60px 0 50px;
+        }
+        header h1 {
+            font-size: 2.6rem; font-weight: 800;
+            background: linear-gradient(135deg, #a0d2f0 0%, #f0c060 50%, #8ec8a0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+        header p {
+            color: #8899bb; font-size: 1.05rem; margin-top: 12px; letter-spacing: 1px;
+        }
+        .category {
+            margin-top: 48px;
+        }
+        .category-title {
+            font-size: 1.5rem; font-weight: 700; margin-bottom: 24px;
+            padding-left: 16px; border-left: 4px solid #f0c060;
+            letter-spacing: 2px;
+        }
+        .category-subtitle {
+            font-size: 0.85rem; color: #8899bb; margin-left: 20px; font-weight: 400;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            position: relative;
+            background: rgba(20,28,50,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 28px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none; color: inherit; display: block;
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .card:hover {
+            border-color: rgba(255,255,255,0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(80,140,220,0.1);
+        }
+        .card:hover::before { opacity: 1; }
+        .card .icon {
+            font-size: 2.2rem; margin-bottom: 14px; display: block;
+        }
+        .card .name {
+            font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+            position: relative; z-index: 1;
+        }
+        .card .desc {
+            font-size: 0.78rem; color: #8899bb; margin-top: 8px;
+            line-height: 1.5; position: relative; z-index: 1;
+        }
+        .card .tag {
+            display: inline-block; margin-top: 12px;
+            padding: 3px 10px; border-radius: 20px;
+            font-size: 0.7rem; letter-spacing: 1px;
+            background: rgba(240,192,96,0.15); color: #f0c060;
+            position: relative; z-index: 1;
+        }
+        footer {
+            text-align: center; padding: 40px 0 20px;
+            color: #556688; font-size: 0.8rem;
+        }
+        .deploy-note {
+            margin-top: 48px; padding: 28px 32px;
+            background: rgba(20,28,50,0.5);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+        }
+        .deploy-note h3 {
+            font-size: 1.1rem; margin-bottom: 14px; color: #ccddff;
+        }
+        .deploy-note ol {
+            padding-left: 20px; color: #99aabb; line-height: 2;
+            font-size: 0.9rem;
+        }
+        .deploy-note code {
+            background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 4px;
+            font-size: 0.85rem; color: #f0c060;
+        }
+        .deploy-note a {
+            color: #80b8e0;
+        }
+    </style>
+</head>
+<body>
+<canvas class="stars" id="starsCanvas"></canvas>
+
+<div class="container">
+    <header>
+        <h1>高中地理 · 交互式教学动画</h1>
+        <p>从对流层到行星运动 —— 让地理过程"动"起来</p>
+    </header>
+
+    <!-- 必修一 -->
+    <div class="category">
+        <h2 class="category-title">必修一<span class="category-subtitle">自然地理基础</span></h2>
+        <div class="grid">
+            <a class="card" href="高中地理动画/必修一动画/大气的垂直分层.html">
+                <span class="icon">🌍</span>
+                <div class="name">大气的垂直分层</div>
+                <div class="desc">对流层→平流层→中间层→热层→散逸层，含温度曲线与极光流星</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/大气受热过程.html">
+                <span class="icon">☀️</span>
+                <div class="name">大气受热过程</div>
+                <div class="desc">太阳辐射、地面辐射、大气逆辐射的完整能量传递过程</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/大气热力环流.html">
+                <span class="icon">🔄</span>
+                <div class="name">大气热力环流</div>
+                <div class="desc">冷热不均引起的空气环流原理，热力环流基础概念</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/海陆风.html">
+                <span class="icon">🏖️</span>
+                <div class="name">海陆风</div>
+                <div class="desc">海陆热力性质差异引起的昼夜风向变化</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/山谷风.html">
+                <span class="icon">⛰️</span>
+                <div class="name">山谷风</div>
+                <div class="desc">山坡与山谷受热差异导致的山风与谷风交替</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/水循环.html">
+                <span class="icon">💧</span>
+                <div class="name">水循环</div>
+                <div class="desc">蒸发、降水、径流的完整水循环过程演示</div>
+                <span class="tag">水文</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/地球内部圈层结构.html">
+                <span class="icon">🌋</span>
+                <div class="name">地球内部圈层结构</div>
+                <div class="desc">地壳、地幔、地核的内部分层结构展示</div>
+                <span class="tag">地质</span>
+            </a>
+            <a class="card" href="高中地理动画/必修一动画/行星运动.html">
+                <span class="icon">🪐</span>
+                <div class="name">行星运动</div>
+                <div class="desc">太阳系行星的轨道运动与相对位置关系</div>
+                <span class="tag">天文</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 选修一 -->
+    <div class="category">
+        <h2 class="category-title">选修一<span class="category-subtitle">自然地理进阶</span></h2>
+        <div class="grid">
+            <a class="card" href="高中地理动画/选修一动画/地球的自转与公转.html">
+                <span class="icon">🌏</span>
+                <div class="name">地球的自转与公转</div>
+                <div class="desc">地球自转产生昼夜、公转产生四季的完整动态演示</div>
+                <span class="tag">天文</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/太阳视运动.html">
+                <span class="icon">🌞</span>
+                <div class="name">太阳视运动</div>
+                <div class="desc">不同纬度观测到的太阳周日视运动轨迹变化</div>
+                <span class="tag">天文</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/昼夜变化与季节交替.html">
+                <span class="icon">🌓</span>
+                <div class="name">昼夜变化与季节交替</div>
+                <div class="desc">黄赤交角导致的昼夜长短变化与四季更替原理</div>
+                <span class="tag">天文</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/气压低与风带.html">
+                <span class="icon">💨</span>
+                <div class="name">气压带与风带</div>
+                <div class="desc">全球气压带风带的分布规律与季节性移动</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/气旋与反气旋.html">
+                <span class="icon">🌀</span>
+                <div class="name">气旋与反气旋</div>
+                <div class="desc">气旋（低压）与反气旋（高压）的气流运动方向</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/锋面天气系统.html">
+                <span class="icon">🌧️</span>
+                <div class="name">锋面天气系统</div>
+                <div class="desc">冷锋、暖锋、准静止锋的形成过程与天气变化</div>
+                <span class="tag">大气</span>
+            </a>
+            <a class="card" href="高中地理动画/选修一动画/封面天气系统（暗）.html">
+                <span class="icon">⛈️</span>
+                <div class="name">锋面天气系统（暗色版）</div>
+                <div class="desc">锋面天气系统的深色主题版本，适合投影教学</div>
+                <span class="tag">大气</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 部署说明 -->
+    <div class="deploy-note">
+        <h3>如何让其他人也能访问这个网站？</h3>
+        <ol>
+            <li><strong>本地使用：</strong>直接用浏览器打开 <code>首页.html</code>，点击卡片即可打开对应动画。</li>
+            <li><strong>免费部署（推荐）：</strong>将整个 <code>地理过程动画</code> 文件夹上传到
+                <a href="https://pages.github.com/" target="_blank">GitHub Pages</a> 或
+                <a href="https://vercel.com/" target="_blank">Vercel</a>（拖拽文件夹即可），
+                或 <a href="https://www.netlify.com/" target="_blank">Netlify</a>，即可获得一个公开网址。<br>
+                ⚠️ 部署前请将 <code>首页.html</code> 重命名为 <code>index.html</code>（并把现有的 <code>index.html</code> 文件夹改名）。</li>
+            <li><strong>局域网共享：</strong>在同一 Wi-Fi 下，在文件夹内运行
+                <code>python -m http.server 8080</code>，其他人访问 <code>http://你的IP:8080/首页.html</code> 即可。</li>
+        </ol>
+    </div>
+
+    <footer>
+        高中地理交互式教学动画平台 · 适用于课堂教学与学生自主探索
+    </footer>
+</div>
+
+<script>
+    // 背景星空
+    (function(){
+        const canvas = document.getElementById('starsCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resize(){
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize(); window.addEventListener('resize', resize);
+        for(let i=0;i<200;i++){
+            stars.push({
+                x:Math.random()*canvas.width,
+                y:Math.random()*canvas.height,
+                r:Math.random()*1.5+0.3,
+                a:Math.random()*0.6+0.2,
+                s:Math.random()*0.008+0.003
+            });
+        }
+        function draw(ts){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            for(const s of stars){
+                const alpha = s.a + Math.sin(ts*s.s+s.x)*0.15;
+                ctx.fillStyle = `rgba(200,220,255,${Math.max(0.08,alpha)})`;
+                ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+    })();
+</script>
+</body>
+</html>
